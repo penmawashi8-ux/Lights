@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Zen_Kaku_Gothic_New, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 import HandoffBridge from "@/components/HandoffBridge";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// サイト共通の書体。next/font は取得したファイルを自前で配信するので、
+// 表示のときに Google へ取りに行かず、文字の入れ替わり（ちらつき）も出ない。
+// 本文は角ゴシック、見出しは丸ゴシック。駄菓子屋の値札の字に寄せている。
+const bodyFont = Zen_Kaku_Gothic_New({
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const headFont = Zen_Maru_Gothic({
+  weight: ["700", "900"],
   subsets: ["latin"],
+  variable: "--font-head",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -36,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${headFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* ボドゲ広場の「別タブで大きく開く」へクリア状況を引き継ぐ */}

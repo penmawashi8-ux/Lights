@@ -28,17 +28,16 @@ function SelectGroup<T extends string | number>({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-sm font-bold text-green-300 tracking-wide">{label}</p>
+      <p className="text-sm font-bold text-[#4a3524] tracking-wide">{label}</p>
       <div className="flex flex-wrap gap-2">
         {options.map(([v, lbl]) => (
           <button
             key={v}
             onClick={() => onChange(v)}
-            className={[
-              "px-3 py-2 rounded-xl text-sm font-bold transition-all duration-150 active:scale-95",
+            className={[ "px-3 py-2 rounded-xl text-sm font-bold transition-all duration-150 active:scale-95",
               value === v
-                ? "bg-gradient-to-b from-yellow-300 to-amber-400 text-green-900 shadow-lg shadow-yellow-400/40 border border-yellow-200/60"
-                : "bg-green-900/60 text-green-300 hover:bg-green-800/60 border border-green-700/40",
+                ? "bg-[#ffcf4d] text-[#4a3524] shadow-lg  border-2 border-[#4a3524]"
+                : "bg-[#d7eed0] text-[#4a3524] hover:bg-[#d7eed0] border-2 border-[#4a3524]",
             ].join(" ")}
           >
             {lbl}
@@ -60,18 +59,18 @@ export default function SettingsPanel({
       <div className="flex items-center gap-3">
         <button onClick={onBack}
           className="flex flex-col items-center gap-0.5 active:scale-90 transition-transform">
-          <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-green-800 rounded-full flex items-center justify-center shadow-md border-2 border-green-500/60">
-            <span className="text-white text-xl font-black">◀</span>
+          <div className="w-12 h-12 bg-[#9fdc9f] rounded-full flex items-center justify-center shadow-md border-2 border-[#4a3524]">
+            <span className="text-[#4a3524] text-xl font-black">◀</span>
           </div>
-          <span className="text-green-300 text-xs font-bold">もどる</span>
+          <span className="text-[#4a3524] text-xs font-bold">もどる</span>
         </button>
 
         <div className="flex-1 text-center">
           <div className="relative inline-block">
-            <div className="absolute -top-2.5 left-6 w-2 h-5 bg-amber-600 rounded-full opacity-80" />
-            <div className="absolute -top-2.5 right-6 w-2 h-5 bg-amber-600 rounded-full opacity-80" />
-            <div className="bg-gradient-to-b from-amber-600 via-amber-700 to-amber-900 rounded-2xl px-6 py-2.5 shadow-xl border-2 border-amber-500/50">
-              <p className="text-yellow-100 font-black text-base drop-shadow-md">{title}</p>
+            <div className="absolute -top-2.5 left-6 w-2 h-5 bg-[#ffcf4d] rounded-full opacity-80" />
+            <div className="absolute -top-2.5 right-6 w-2 h-5 bg-[#ffcf4d] rounded-full opacity-80" />
+            <div className="bg-[#ffcf4d] rounded-2xl px-6 py-2.5 shadow-xl border-2 border-[#4a3524]">
+              <p className="text-[#4a3524] font-black text-base drop-shadow-md">{title}</p>
             </div>
           </div>
         </div>
@@ -93,14 +92,14 @@ export default function SettingsPanel({
       </div>
 
       {/* Settings card */}
-      <div className="bg-gradient-to-br from-green-900/60 to-green-950/80 backdrop-blur-sm rounded-3xl p-5 space-y-5 border border-green-700/50 shadow-xl">
+      <div className="bg-[#9fdc9f] backdrop-blur-sm rounded-3xl p-5 space-y-5 border-2 border-[#4a3524] shadow-xl">
         <SelectGroup<Pattern>
           label="めくりパターン"
           options={Object.entries(PATTERN_LABELS) as [Pattern, string][]}
           value={pattern}
           onChange={onPatternChange}
         />
-        <div className="border-t border-green-700/40" />
+        <div className="border-t border-[#4a3524]" />
         <SelectGroup<BoardSize>
           label="ボードサイズ"
           options={([3, 4, 5, 6] as BoardSize[]).map((s) => [s, `${s}×${s}`])}
@@ -112,7 +111,7 @@ export default function SettingsPanel({
       {/* Start button */}
       <button
         onClick={onStart}
-        className="w-full py-4 bg-gradient-to-b from-green-500 to-green-700 hover:from-green-400 hover:to-green-600 active:scale-95 text-white font-black text-lg rounded-2xl transition-all duration-150 shadow-xl shadow-green-900/50 border-b-4 border-green-800/60 flex items-center justify-center gap-2"
+        className="w-full py-4 bg-[#9fdc9f] active:scale-95 text-[#4a3524] font-black text-lg rounded-2xl transition-all duration-150 shadow-xl border-b-4 border-[#4a3524] flex items-center justify-center gap-2"
       >
         ゲームスタート
       </button>

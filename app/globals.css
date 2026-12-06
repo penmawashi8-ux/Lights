@@ -1,19 +1,49 @@
 @import "tailwindcss";
 
+/* ボドゲ広場の共通の地。駄菓子屋の紙に、薄い水玉を刷る。
+   点の大きさと間隔はハブ（hub/src/index.css）と同じ 2.5px / 18px。
+   揃えないと、ハブから入ったときに地の模様が変わって別サイトに見える。
+
+   このゲームだけ、盤の中は夜のままにしてある。明かりが「点いた・消えた」は
+   暗い面の上でしか見分けられないので、そこを紙にすると遊べなくなる。
+   紙の上に夜の盤を一枚置く、という形にした。 */
 :root {
-  --background: #0a1f0a;
-  --foreground: #e8f5e8;
+  --paper: #fff3d6;
+  --dot: #f1ddae;
+  --card: #fffaf0;
+  --ink: #4a3524;
+  --ink-mid: #5c4733;
+  --pop: #ffd277;
+  --night: #27351f;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 2.5px, transparent 2.6px);
+  background-size: 18px 18px;
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head), var(--font-body), system-ui, sans-serif;
+}
+
+/* ─── 盤 ───────────────────────────────────────────────────────────────────
+   夜の面。こげ茶で囲って、紙の上に置いた一枚に見せる。
+   影はぼかさず右下へずらす。 */
+.night-board {
+  background-color: var(--night);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 @keyframes firefly {
@@ -27,9 +57,11 @@ body {
   100% { transform: translateY(0px); }
 }
 
+/* 点いた明かり。ここだけは光らせる。暗い盤の上で、
+   点いているマスと消えているマスを見分けるための唯一の手がかり。 */
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.65), 0 0 3px 1px rgba(255,255,200,0.4); }
-  50% { box-shadow: 0 0 24px 8px rgba(251, 191, 36, 0.95), 0 0 8px 3px rgba(255,255,200,0.6); }
+  0%, 100% { box-shadow: 0 0 10px 3px rgba(255, 210, 119, 0.7), 0 0 3px 1px rgba(255, 250, 240, 0.45); }
+  50% { box-shadow: 0 0 24px 8px rgba(255, 210, 119, 0.95), 0 0 8px 3px rgba(255, 250, 240, 0.6); }
 }
 
 @keyframes boardCelebrate {

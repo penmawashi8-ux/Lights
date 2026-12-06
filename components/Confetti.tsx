@@ -11,7 +11,7 @@ interface Piece {
   shape: "rect" | "circle";
 }
 
-const COLORS = ["#fbbf24", "#34d399", "#60a5fa", "#f87171", "#a78bfa", "#fb923c"];
+const COLORS = ["#c69c2f", "#2fc68f", "#2f73c6", "#c62f2f", "#552fc6", "#c6732f"];
 
 export default function Confetti() {
   const [pieces, setPieces] = useState<Piece[]>([]);

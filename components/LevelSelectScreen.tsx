@@ -33,12 +33,12 @@ export default function LevelSelectScreen({ onSelectLevel, onBack }: Props) {
       <div className="w-full max-w-sm mx-auto fade-in-up space-y-4">
         <Header onBack={onBack} title="冒険モード" />
 
-        <div className="bg-green-900/50 rounded-2xl px-4 py-2 border border-green-700/40 flex justify-between items-center">
-          <span className="text-green-300 text-sm">全クリア済み</span>
-          <span className="text-yellow-300 font-black">{total} / 1600</span>
+        <div className="bg-[#d7eed0] rounded-2xl px-4 py-2 border-2 border-[#4a3524] flex justify-between items-center">
+          <span className="text-[#4a3524] text-sm">全クリア済み</span>
+          <span className="text-[#4a3524] font-black">{total} / 1600</span>
         </div>
 
-        <p className="text-green-300 text-sm text-center font-semibold">パターンを選ぼう</p>
+        <p className="text-[#4a3524] text-sm text-center font-semibold">パターンを選ぼう</p>
 
         <div className="grid grid-cols-2 gap-3">
           {PATTERN_KEYS.map((pk) => {
@@ -49,12 +49,12 @@ export default function LevelSelectScreen({ onSelectLevel, onBack }: Props) {
               <button
                 key={pk}
                 onClick={() => { setPattern(pk); setStep("size"); }}
-                className="bg-gradient-to-br from-green-800/80 to-green-900/80 hover:from-green-700/80 active:scale-95 rounded-2xl p-4 border border-green-600/40 shadow-lg transition-all duration-150 text-left"
+                className="bg-[#9fdc9f] active:scale-95 rounded-2xl p-4 border-2 border-[#4a3524] shadow-lg transition-all duration-150 text-left"
               >
-                <div className="text-3xl font-black text-yellow-300 mb-1">{d.emoji}</div>
-                <div className="text-white font-bold text-sm">{d.label}</div>
-                <div className="text-green-300 text-xs mt-0.5 leading-tight">{d.desc}</div>
-                <div className="mt-2 text-yellow-400 text-xs font-semibold">
+                <div className="text-3xl font-black text-[#4a3524] mb-1">{d.emoji}</div>
+                <div className="text-[#4a3524] font-bold text-sm">{d.label}</div>
+                <div className="text-[#4a3524] text-xs mt-0.5 leading-tight">{d.desc}</div>
+                <div className="mt-2 text-[#4a3524] text-xs font-semibold">
                   {cleared} / 400
                 </div>
               </button>
@@ -71,7 +71,7 @@ export default function LevelSelectScreen({ onSelectLevel, onBack }: Props) {
       <div className="w-full max-w-sm mx-auto fade-in-up space-y-4">
         <Header onBack={() => setStep("pattern")} title={PATTERN_DISPLAY[pattern].label} />
 
-        <p className="text-green-300 text-sm text-center font-semibold">ボードサイズを選ぼう</p>
+        <p className="text-[#4a3524] text-sm text-center font-semibold">ボードサイズを選ぼう</p>
 
         <div className="grid grid-cols-2 gap-3">
           {BOARD_SIZES.map((s) => {
@@ -81,14 +81,14 @@ export default function LevelSelectScreen({ onSelectLevel, onBack }: Props) {
               <button
                 key={s}
                 onClick={() => { setSize(s); setStep("levels"); }}
-                className="bg-gradient-to-br from-green-800/80 to-green-900/80 hover:from-green-700/80 active:scale-95 rounded-2xl p-4 border border-green-600/40 shadow-lg transition-all duration-150 text-center"
+                className="bg-[#9fdc9f] active:scale-95 rounded-2xl p-4 border-2 border-[#4a3524] shadow-lg transition-all duration-150 text-center"
               >
-                <div className="text-2xl font-black text-yellow-200 mb-1">{s}×{s}</div>
-                <div className="text-green-300 text-xs">ボード</div>
-                <div className="mt-2 text-yellow-400 text-xs font-semibold">
+                <div className="text-2xl font-black text-[#4a3524] mb-1">{s}×{s}</div>
+                <div className="text-[#4a3524] text-xs">ボード</div>
+                <div className="mt-2 text-[#4a3524] text-xs font-semibold">
                   {cleared.size} / 100
                 </div>
-                <div className="text-green-400 text-xs">
+                <div className="text-[#4a3524] text-xs">
                   Lv {unlocked + 1} まで解放
                 </div>
               </button>
@@ -114,9 +114,9 @@ export default function LevelSelectScreen({ onSelectLevel, onBack }: Props) {
         title={`${PATTERN_DISPLAY[pattern].label} — ${size}×${size}`}
       />
 
-      <div className="bg-green-900/50 rounded-2xl px-4 py-2 border border-green-700/40 flex justify-between items-center">
-        <span className="text-green-300 text-sm">クリア</span>
-        <span className="text-yellow-300 font-black">{cleared.size} / 100</span>
+      <div className="bg-[#d7eed0] rounded-2xl px-4 py-2 border-2 border-[#4a3524] flex justify-between items-center">
+        <span className="text-[#4a3524] text-sm">クリア</span>
+        <span className="text-[#4a3524] font-black">{cleared.size} / 100</span>
       </div>
 
       <div className="grid grid-cols-10 gap-1 overflow-y-auto max-h-[55vh]">
@@ -130,20 +130,19 @@ export default function LevelSelectScreen({ onSelectLevel, onBack }: Props) {
               key={i}
               disabled={isLocked}
               onClick={() => !isLocked && onSelectLevel(pattern, size, i)}
-              className={[
-                "relative flex flex-col items-center justify-center rounded-xl border transition-all duration-150 aspect-square text-xs font-bold shadow-sm",
+              className={[ "relative flex flex-col items-center justify-center rounded-xl border transition-all duration-150 aspect-square text-xs font-bold shadow-sm",
                 isLocked
-                  ? "bg-black/50 border-white/10 cursor-not-allowed"
+                  ? "bg-[#fffaf0] border-[#4a3524] cursor-not-allowed"
                   : isCleared
-                    ? "bg-amber-600/80 border-amber-400/40 active:scale-90 hover:brightness-125 cursor-pointer"
-                    : "bg-emerald-700/70 border-emerald-500/40 active:scale-90 hover:brightness-125 cursor-pointer",
-                isNext ? "ring-2 ring-yellow-400 ring-offset-1 ring-offset-transparent animate-pulse" : "",
+                    ? "bg-[#ffd277] border-[#4a3524] active:scale-90 hover:brightness-125 cursor-pointer"
+                    : "bg-[#bfe8c4] border-[#4a3524] active:scale-90 hover:brightness-125 cursor-pointer",
+                isNext ? "ring-2 ring-[#9a7a0c] ring-offset-1 ring-offset-transparent animate-pulse" : "",
               ].filter(Boolean).join(" ")}
             >
               {isLocked ? (
-                <span className="text-white/25 text-base leading-none">×</span>
+                <span className="text-[#4a3524] text-base leading-none">×</span>
               ) : (
-                <span className="leading-none text-white">{i + 1}</span>
+                <span className="leading-none text-[#4a3524]">{i + 1}</span>
               )}
             </button>
           );
@@ -158,16 +157,16 @@ function Header({ onBack, title }: { onBack: () => void; title: string }) {
     <div className="flex items-center gap-3">
       <button
         onClick={onBack}
-        className="flex items-center gap-1 px-3 py-2 bg-gradient-to-b from-green-600 to-green-800 hover:from-green-500 active:scale-95 text-white font-bold text-sm rounded-xl transition-all shadow-md border-b-2 border-green-900/60"
+        className="flex items-center gap-1 px-3 py-2 bg-[#9fdc9f] active:scale-95 text-[#4a3524] font-bold text-sm rounded-xl transition-all shadow-md border-b-2 border-[#4a3524]"
       >
         ◀ もどる
       </button>
       <div className="flex-1 text-center">
         <div className="relative inline-block">
-          <div className="absolute -top-2 left-5 w-2 h-4 bg-amber-600 rounded-full opacity-80" />
-          <div className="absolute -top-2 right-5 w-2 h-4 bg-amber-600 rounded-full opacity-80" />
-          <div className="bg-gradient-to-b from-amber-600 via-amber-700 to-amber-900 rounded-xl px-4 py-2 shadow-lg border border-amber-500/50">
-            <p className="text-yellow-100 font-black text-sm leading-tight drop-shadow-md">{title}</p>
+          <div className="absolute -top-2 left-5 w-2 h-4 bg-[#ffcf4d] rounded-full opacity-80" />
+          <div className="absolute -top-2 right-5 w-2 h-4 bg-[#ffcf4d] rounded-full opacity-80" />
+          <div className="bg-[#ffcf4d] rounded-xl px-4 py-2 shadow-lg border-2 border-[#4a3524]">
+            <p className="text-[#4a3524] font-black text-sm leading-tight drop-shadow-md">{title}</p>
           </div>
         </div>
       </div>

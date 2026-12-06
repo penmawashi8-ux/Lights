@@ -12,18 +12,9 @@ import { type PatternKey } from "@/lib/levels";
 
 type Screen = "mode-select" | "settings" | "game" | "challenge-settings" | "challenge" | "level-select" | "adventure";
 
-const FIREFLIES = [
-  { top: "8%",  left: "12%", delay: "0s",   dur: "2.8s" },
-  { top: "15%", left: "80%", delay: "0.7s", dur: "3.2s" },
-  { top: "30%", left: "5%",  delay: "1.2s", dur: "2.5s" },
-  { top: "45%", left: "92%", delay: "0.3s", dur: "3.6s" },
-  { top: "60%", left: "18%", delay: "1.8s", dur: "2.9s" },
-  { top: "75%", left: "88%", delay: "0.9s", dur: "3.1s" },
-  { top: "85%", left: "35%", delay: "2.1s", dur: "2.7s" },
-  { top: "20%", left: "50%", delay: "1.5s", dur: "3.4s" },
-  { top: "55%", left: "65%", delay: "0.5s", dur: "2.6s" },
-  { top: "90%", left: "72%", delay: "1.1s", dur: "3.0s" },
-];
+// 上に吊る豆電球。駄菓子屋の軒先の飾り。
+// 同じ色が隣り合わないよう、4色を順に回す。
+const BULBS = ['#ffcf4d', '#f49ab0', '#7ec8e8', '#9fdc9f'];
 
 export default function Home() {
   const [screen, setScreen] = useState<Screen>("mode-select");
@@ -47,28 +38,46 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#071407] via-[#0d2410] to-[#071407] flex items-center justify-center px-4 py-8 relative overflow-hidden">
-      {/* String lights */}
-      <div className="absolute top-0 left-0 right-0 flex justify-around pointer-events-none z-10 px-4">
-        {Array.from({ length: 10 }).map((_, i) => (
-          <div key={i} className="w-3 h-3 rounded-full bg-yellow-300 mt-3 firefly-dot shadow-sm shadow-yellow-300/60"
-            style={{ animationDelay: `${i * 0.4}s`, animationDuration: `${2 + (i % 3) * 0.5}s` }} />
-        ))}
+    <main className="min-h-screen flex items-center justify-center px-4 py-8 relative overflow-hidden">
+      {/* 軒先の豆電球。夜のホタルを紙の上に持ってきても埃にしか見えないので、
+          駄菓子屋の飾りに置き換えた。電球はこげ茶で縁取って形を出す。 */}
+      <div className="absolute top-0 left-0 right-0 pointer-events-none z-10 px-2">
+        <div className="relative h-7">
+          <svg className="absolute inset-x-0 top-0 w-full h-5" viewBox="0 0 100 12"
+            preserveAspectRatio="none" aria-hidden>
+            <path d="M0 2 Q 25 11 50 5 T 100 2" fill="none" stroke="#4a3524" strokeWidth="1.2" />
+          </svg>
+          <div className="absolute inset-x-0 top-2.5 flex justify-around">
+            {Array.from({ length: 10 }).map((_, i) => (
+              <span
+                key={i}
+                className="w-3 h-3 rounded-full border-2 border-[#4a3524] firefly-dot"
+                style={{
+                  backgroundColor: BULBS[i % BULBS.length],
+                  marginTop: i % 2 === 0 ? 3 : 7,
+                  animationDelay: `${i * 0.4}s`,
+                  animationDuration: `${2 + (i % 3) * 0.5}s`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Fireflies */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        {FIREFLIES.map((f, i) => (
-          <div key={i} className="absolute w-1.5 h-1.5 rounded-full bg-yellow-300 firefly-dot"
-            style={{ top: f.top, left: f.left, animationDelay: f.delay, animationDuration: f.dur, boxShadow: "0 0 6px 2px rgba(253,224,71,0.6)" }} />
-        ))}
+      {/* 足もとの森。絵文字の木は端末ごとに別の絵が出るので、
+          同じ形で並ぶ図形に置き換えた。 */}
+      <div className="absolute bottom-0 left-0 right-0 pointer-events-none z-0 opacity-60">
+        <svg className="w-full h-20" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden>
+          {[12, 62, 112, 162, 212, 262, 312].map((x, i) => (
+            <g key={x} fill="#7fae5f" stroke="#4a3524" strokeWidth="2.5"
+              strokeLinejoin="round" transform={`translate(${x} ${i % 2 ? 14 : 0})`}>
+              <path d="M18 6 32 34H4Z" />
+              <path d="M18 22 34 56H2Z" />
+              <rect x="14" y="56" width="8" height="12" rx="2" fill="#8a6a44" />
+            </g>
+          ))}
+        </svg>
       </div>
-
-      {/* Trees */}
-      <div className="absolute bottom-0 left-0 right-0 flex justify-between px-2 pointer-events-none z-0 opacity-20 select-none text-6xl sm:text-7xl leading-none">
-        <span>🌲</span><span>🌳</span><span>🌲</span><span>🌳</span><span>🌲</span><span>🌳</span>
-      </div>
-
 
       <div className="relative z-10 w-full">
         {screen === "mode-select" ? (
