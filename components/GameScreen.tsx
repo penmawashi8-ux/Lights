@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Board from "./Board";
 import Confetti from "./Confetti";
+import RulesSheet, { RulesButtonRow } from "./RulesSheet";
 import {
   Pattern, BoardSize,
   PATTERN_LABELS,
@@ -27,6 +28,7 @@ export default function GameScreen({ pattern, boardSize, onChangeSettings }: Gam
   const [board, setBoard] = useState<boolean[][]>(() =>
     generatePuzzle(boardSize, pattern)
   );
+  const [showRules, setShowRules] = useState(false);
   const [moves, setMoves] = useState(0);
   const [solved, setSolved] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
@@ -100,6 +102,10 @@ export default function GameScreen({ pattern, boardSize, onChangeSettings }: Gam
           <span className="text-[#4a3524] text-xs font-bold">設定</span>
         </button>
       </div>
+
+      {/* 遊んでいる最中でもルールを読めるように */}
+      <RulesButtonRow onClick={() => setShowRules(true)} />
+      <RulesSheet open={showRules} onClose={() => setShowRules(false)} />
 
       {/* Info bar */}
       <div className="bg-[#ffd277] rounded-2xl px-4 py-2.5 flex items-center gap-2 shadow-md border-2 border-[#4a3524]">

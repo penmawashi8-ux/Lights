@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Board from "./Board";
 import Confetti from "./Confetti";
+import RulesSheet, { RulesButtonRow } from "./RulesSheet";
 import {
   PATTERN_DISPLAY, generateLevelBoard, type PatternKey,
 } from "@/lib/levels";
@@ -21,6 +22,7 @@ interface Props {
 export default function AdventureGameScreen({ pattern, size, levelIndex, onComplete, onBack }: Props) {
   const [board, setBoard]           = useState<boolean[][]>(() => generateLevelBoard(pattern, size, levelIndex));
   const [moves, setMoves]           = useState(0);
+  const [showRules, setShowRules] = useState(false);
   const [solved, setSolved]         = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
@@ -81,6 +83,10 @@ export default function AdventureGameScreen({ pattern, size, levelIndex, onCompl
         </div>
         <div className="w-12" />
       </div>
+
+      {/* 遊んでいる最中でもルールを読めるように */}
+      <RulesButtonRow onClick={() => setShowRules(true)} />
+      <RulesSheet open={showRules} onClose={() => setShowRules(false)} />
 
       {/* Level info */}
       <div className="bg-[#9fdc9f] rounded-2xl px-4 py-3 border-2 border-[#4a3524] shadow text-center">

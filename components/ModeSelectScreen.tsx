@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import RulesSheet from "./RulesSheet";
+
 export default function ModeSelectScreen({
   onFreeMode,
   onChallenge,
@@ -9,6 +12,7 @@ export default function ModeSelectScreen({
   onChallenge: () => void;
   onAdventure: () => void;
 }) {
+  const [showRules, setShowRules] = useState(false);
   return (
     <div className="w-full max-w-sm mx-auto space-y-6 fade-in-up">
       {/* 木の看板タイトル */}
@@ -90,6 +94,18 @@ export default function ModeSelectScreen({
           </div>
         ))}
       </div>
+
+      {/* あそびかた */}
+      <div className="flex justify-center">
+        <button
+          type="button"
+          onClick={() => setShowRules(true)}
+          className="px-5 py-2.5 rounded-2xl bg-[#ffd277] border-2 border-[#4a3524] text-[#4a3524] text-sm font-black active:scale-95 transition-all duration-150"
+        >
+          ？ あそびかた
+        </button>
+      </div>
+      <RulesSheet open={showRules} onClose={() => setShowRules(false)} />
 
       {/* トップへ戻るボタン */}
       <div className="flex justify-center pt-1">

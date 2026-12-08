@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Board from "./Board";
 import Confetti from "./Confetti";
+import RulesSheet, { RulesButtonRow } from "./RulesSheet";
 import {
   Pattern, BoardSize,
   PATTERN_LABELS,
@@ -31,6 +32,7 @@ export default function ChallengeGameScreen({ pattern, boardSize, onChangeSettin
   const moveLimit = boardSize * 4;
 
   const [board, setBoard]             = useState<boolean[][]>(() => makePuzzle(boardSize, pattern));
+  const [showRules, setShowRules] = useState(false);
   const [moves, setMoves]             = useState(0);
   const [solved, setSolved]           = useState(false);
   const [failed, setFailed]           = useState(false);
@@ -184,6 +186,10 @@ export default function ChallengeGameScreen({ pattern, boardSize, onChangeSettin
           <span className="text-[#4a3524] text-xs font-bold">設定</span>
         </button>
       </div>
+
+      {/* 遊んでいる最中でもルールを読めるように */}
+      <RulesButtonRow onClick={() => setShowRules(true)} />
+      <RulesSheet open={showRules} onClose={() => setShowRules(false)} />
 
       {/* Move limit bar */}
       <div className="bg-[#ffd277] rounded-2xl px-4 py-3 shadow-md border-2 border-[#4a3524] space-y-1.5">
