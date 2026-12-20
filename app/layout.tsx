@@ -46,6 +46,20 @@ export default function RootLayout({
       className={`${bodyFont.variable} ${headFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/*
+          ボドゲ広場の /games/poko-light は、このアプリを iframe で埋め込んだうえで
+          親ページ側に「ポコっとライト」の見出しを出している。枠の中でも同じ見出しを
+          出すと二重になるので、枠の中にいるときだけ目印を付けて隠す。
+          本文より先に実行させて、一瞬見えてから消えるのを防いでいる。
+          （別ドメインからの埋め込みでは window.top を読むと例外になるので、
+            その場合も「枠の中」として扱う）
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(window.self!==window.top)document.documentElement.setAttribute('data-embed','1')}catch(e){document.documentElement.setAttribute('data-embed','1')}",
+          }}
+        />
         {/* ボドゲ広場の「別タブで大きく開く」へクリア状況を引き継ぐ */}
         <HandoffBridge />
         {children}

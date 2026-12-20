@@ -16,7 +16,7 @@ export default function ModeSelectScreen({
   return (
     <div className="w-full max-w-sm mx-auto space-y-6 fade-in-up">
       {/* 木の看板タイトル */}
-      <div className="text-center space-y-2">
+      <div className="text-center space-y-2" data-embed-hide>
         <div className="relative inline-block">
           <div className="absolute -top-3 left-8 w-2.5 h-6 bg-[#ffcf4d] rounded-full opacity-80" />
           <div className="absolute -top-3 right-8 w-2.5 h-6 bg-[#ffcf4d] rounded-full opacity-80" />
