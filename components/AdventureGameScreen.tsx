@@ -10,6 +10,7 @@ import {
 import { loadProgress, saveProgress, markCleared } from "@/lib/progress";
 import { getAffectedCells, isSolved } from "@/lib/gameLogic";
 import type { BoardSize } from "@/lib/gameLogic";
+import NextGames from "./NextGames";
 
 interface Props {
   pattern: PatternKey;
@@ -115,9 +116,9 @@ export default function AdventureGameScreen({ pattern, size, levelIndex, onCompl
 
       {/* Clear popup overlay */}
       {solved && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-6">
-          <div className="absolute inset-0 bg-[#fffaf0] backdrop-blur-sm" />
-          <div className="relative pop-in bg-[#ffcf4d] rounded-3xl p-6 text-center shadow-2xl border-4 border-[#4a3524] w-full max-w-xs">
+        <div className="fixed inset-0 z-50 flex overflow-y-auto px-6 py-4">
+          <div className="fixed inset-0 bg-[#fffaf0] backdrop-blur-sm" />
+          <div className="relative pop-in bg-[#ffcf4d] rounded-3xl p-6 m-auto text-center shadow-2xl border-4 border-[#4a3524] w-full max-w-xs">
             <p className="text-3xl font-black text-[#4a3524] drop-shadow-md">ステージクリア！</p>
             <p className="text-[#4a3524] font-bold text-sm mt-1">{moves} 手でクリア！</p>
             <div className="flex gap-3 mt-5 justify-center">
@@ -135,6 +136,7 @@ export default function AdventureGameScreen({ pattern, size, levelIndex, onCompl
                 ステージ選択へ
               </button>
             </div>
+            {isLast && <NextGames />}
           </div>
         </div>
       )}

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Board from "./Board";
 import Confetti from "./Confetti";
 import RulesSheet, { RulesButtonRow } from "./RulesSheet";
+import NextGames from "./NextGames";
 import {
   Pattern, BoardSize,
   PATTERN_LABELS,
@@ -129,9 +130,9 @@ export default function GameScreen({ pattern, boardSize, onChangeSettings }: Gam
 
       {/* Clear popup overlay */}
       {solved && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-6">
-          <div className="absolute inset-0 bg-[#fffaf0] backdrop-blur-sm" />
-          <div className="relative pop-in bg-[#ffcf4d] rounded-3xl p-6 text-center shadow-2xl border-4 border-[#4a3524] w-full max-w-xs">
+        <div className="fixed inset-0 z-50 flex overflow-y-auto px-6 py-4">
+          <div className="fixed inset-0 bg-[#fffaf0] backdrop-blur-sm" />
+          <div className="relative pop-in bg-[#ffcf4d] rounded-3xl p-6 m-auto text-center shadow-2xl border-4 border-[#4a3524] w-full max-w-xs">
             <p className="text-3xl font-black text-[#4a3524] drop-shadow-md">全部ついた！クリア！</p>
             <p className="text-[#4a3524] font-bold text-sm mt-1">{moves} 手でクリアしました！</p>
             <button
@@ -140,6 +141,7 @@ export default function GameScreen({ pattern, boardSize, onChangeSettings }: Gam
             >
               新しいパズル
             </button>
+            <NextGames />
           </div>
         </div>
       )}
