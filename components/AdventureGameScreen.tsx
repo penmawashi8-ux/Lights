@@ -10,6 +10,7 @@ import {
 import { loadProgress, saveProgress, markCleared } from "@/lib/progress";
 import { getAffectedCells, isSolved } from "@/lib/gameLogic";
 import type { BoardSize } from "@/lib/gameLogic";
+import { tellResult } from "@/lib/tellResult";
 import NextGames from "./NextGames";
 
 interface Props {
@@ -44,6 +45,9 @@ export default function AdventureGameScreen({ pattern, size, levelIndex, onCompl
     });
     setMoves(m => m + 1);
   }, [solved, size, pattern]);
+
+  // 「あなたの記録」に数えてもらう
+  useEffect(() => { if (solved) tellResult("", "w", ""); }, [solved]);
 
   useEffect(() => {
     if (!solved && isSolved(board)) {

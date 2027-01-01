@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Board from "./Board";
 import Confetti from "./Confetti";
 import RulesSheet, { RulesButtonRow } from "./RulesSheet";
+import { tellResult } from "@/lib/tellResult";
 import NextGames from "./NextGames";
 import {
   Pattern, BoardSize,
@@ -53,6 +54,9 @@ export default function GameScreen({ pattern, boardSize, onChangeSettings }: Gam
     });
     setMoves((m) => m + 1);
   }, [solved, boardSize, pattern]);
+
+  // 「あなたの記録」に数えてもらう
+  useEffect(() => { if (solved) tellResult("", "w", ""); }, [solved]);
 
   useEffect(() => {
     if (!solved && isSolved(board)) {

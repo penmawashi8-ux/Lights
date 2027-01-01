@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Board from "./Board";
 import Confetti from "./Confetti";
 import RulesSheet, { RulesButtonRow } from "./RulesSheet";
+import { tellResult } from "@/lib/tellResult";
 import NextGames from "./NextGames";
 import {
   Pattern, BoardSize,
@@ -64,6 +65,10 @@ export default function ChallengeGameScreen({ pattern, boardSize, onChangeSettin
   }, [solved, failed, boardSize, pattern]);
 
   // Check win
+  // 「あなたの記録」に数えてもらう
+  useEffect(() => { if (solved) tellResult("", "w", ""); }, [solved]);
+  useEffect(() => { if (failed) tellResult("", "", ""); }, [failed]);
+
   useEffect(() => {
     if (!solved && !failed && isSolved(board)) {
       setSolved(true);
